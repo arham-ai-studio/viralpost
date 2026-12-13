@@ -203,7 +203,7 @@ iframe.code-preview{width:100%;height:460px;border:1px solid var(--line);border-
 
 <footer><div class="wrap cols">
 <div><a class="logo" href="#" onclick="showView('home');return false"><span class="logo-mark">V</span>ViralPost</a>
-<p>Free creator tools.<br>Copy or download. Post yourself.</p></div>
+<p>Free creator tools.<br>Copy or download. Post yourself.<br><span style="font-size:12px">Version 2026.12.13-3 · Auto model · unlimited keys</span></p></div>
 <div><b>Tools</b>
 <button onclick="openTool('thumbnail')">Thumbnail Maker</button>
 <button onclick="openTool('title')">Title Generator</button>
@@ -274,16 +274,32 @@ async function geminiCall(model,key,body){
  if(!res.ok)throw new Error((data.error&&data.error.message)||("HTTP "+res.status));
  return data}
 function modelMissing(m){return /not found|not supported|unknown model|invalid model/i.test(m)}
+async function discoverModels(key){
+ try{const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",
+   {headers:{"x-goog-api-key":key}});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||!Array.isArray(data.models))return[];
+  const names=data.models
+   .filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent"))
+   .map(m=>String(m.name||"").replace(/^models\//,""))
+   .filter(n=>/flash/.test(n)&&!/image|tts|audio|embedding|live/.test(n));
+  const rank=n=>/flash-lite/.test(n)?0:/flash/.test(n)&&!/pro/.test(n)?1:2;
+  return names.sort((a,b)=>rank(a)-rank(b)).slice(0,10)}
+ catch(e){return[]}}
 async function geminiTextWithKey(prompt,key){
  let lastErr=null;
- const models=[store.get("auto_model",""),...TEXT_MODELS].filter((v,i,a)=>v&&a.indexOf(v)===i);
+ const discovered=await discoverModels(key);
+ const models=[store.get("auto_model",""),...discovered,...TEXT_MODELS]
+  .filter((v,i,a)=>v&&a.indexOf(v)===i);
  for(const model of models){
   try{const data=await geminiCall(model,key,{contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.9,maxOutputTokens:4096}});
    const parts=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts||[];
    const text=parts.map(p=>p.text||"").join("").trim();
    if(!text)throw new Error("Gemini returned an empty result. Try again.");
    store.set("auto_model",model);return text}
-  catch(e){lastErr=e;if(!modelMissing(e.message))throw e}}
+  catch(e){lastErr=e;
+   if(/api key not valid|api_key_invalid/i.test(e.message))throw e;
+   /* free-tier/quota/model errors can differ per model: try the next model, AlphaPost-style */}}
  throw lastErr||new Error("No working model found.")}
 async function geminiText(prompt,keyOverride){
  const keys=keyOverride?[keyOverride]:getKeys();
@@ -300,7 +316,7 @@ async function geminiImage(prompt){
    const img=parts.find(p=>p.inlineData&&p.inlineData.data);
    if(!img)throw new Error("No image returned by this model.");
    return "data:"+(img.inlineData.mimeType||"image/png")+";base64,"+img.inlineData.data}
-  catch(e){lastErr=e;if(!modelMissing(e.message))break}}}
+  catch(e){lastErr=e;if(/api key not valid|api_key_invalid/i.test(e.message))break}}}
  throw new Error(friendlyGeminiError(lastErr?lastErr.message:"Image generation failed."))}
 
 /* ---------- results ---------- */
