@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ViralPost — Free Creator Tools | Title, Thumbnail, Pic & 1-Minute Video Maker</title>
+<meta name="description" content="34 free creator tools: viral titles, hooks, captions, thumbnails, AI pics and 1-minute videos. No YouTube or social account connect. Use your own free Gemini key, copy or download, post yourself.">
+<meta property="og:title" content="ViralPost — Make posts that get clicks">
+<meta property="og:description" content="Free creator tools. No account connect. Your Gemini key stays in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23fff'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Arial' font-weight='900' text-anchor='middle'%3EV%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ViralPost","applicationCategory":"MultimediaApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#050506;--panel:#101013;--panel2:#17171c;--text:#f5f5f7;--muted:#a7a7b3;--line:#2a2a32;--btn:#f5f5f7;--btntext:#050506;--chip:#1d1d24;--good:#39d98a;--bad:#ff6b6b;--warn:#ffd166}
+html[data-theme="light"]{--bg:#f7f7f8;--panel:#ffffff;--panel2:#f0f0f3;--text:#101013;--muted:#5c5c68;--line:#dedee5;--btn:#101013;--btntext:#ffffff;--chip:#ececf1}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+a{color:inherit}button,input,textarea,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;text-decoration:none;white-space:nowrap}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--btn);color:var(--btntext);display:grid;place-items:center;font-size:22px}
+.navlinks{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.navlinks button{background:none;border:0;color:var(--muted);padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+.navlinks button.active,.navlinks button:hover{background:var(--chip);color:var(--text)}
+.theme-toggle{display:flex;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px}
+.theme-toggle button{border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px}
+.theme-toggle button.on{background:var(--btn);color:var(--btntext)}
+.btn{background:var(--btn);color:var(--btntext);border:1px solid var(--btn);padding:12px 22px;border-radius:999px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{opacity:.88}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn-sm{padding:8px 16px;font-size:14px}
+.hero{text-align:center;padding:72px 0 34px}
+.eyebrow{letter-spacing:.18em;font-size:12px;font-weight:800;color:var(--muted)}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:16px auto;max-width:820px;letter-spacing:-.03em}
+.hero p{color:var(--muted);font-size:19px;max-width:640px;margin:0 auto}
+.searchbar{max-width:680px;margin:34px auto 0;display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px}
+.searchbar input{flex:1;background:transparent;border:0;color:var(--text);padding:10px 18px;outline:none;min-width:0}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chip{background:var(--chip);border:1px solid var(--line);color:var(--text);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600}
+.chip.on{background:var(--btn);color:var(--btntext)}
+.stats{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:38px 0 6px;color:var(--muted);font-size:14px}
+.stats b{color:var(--text);font-size:20px;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px;padding:26px 0 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;cursor:pointer;text-align:left;color:var(--text);width:100%}
+.card:hover{border-color:var(--muted);transform:translateY(-2px)}
+.card .icon{width:46px;height:46px;border-radius:13px;background:var(--chip);display:grid;place-items:center;font-weight:900;font-size:15px}
+.card h3{margin:16px 0 6px;font-size:19px}.card p{color:var(--muted);margin:0 0 18px;font-size:14px;min-height:42px}
+.tag{float:right;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:4px 9px;border-radius:999px}
+.open{font-weight:800;font-size:14px}
+.section-title{font-size:30px;margin:44px 0 4px;letter-spacing:-.02em}.section-sub{color:var(--muted);margin:0}
+.view{display:none}.view.active{display:block}
+.tool-head{padding:42px 0 20px}.tool-head h2{font-size:clamp(32px,5vw,48px);margin:0;letter-spacing:-.02em}.tool-head p{color:var(--muted);margin:6px 0 0}
+.tool-layout{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;gap:18px;padding-bottom:70px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+.panel h3{margin:0 0 14px}
+label.lab{display:block;font-weight:700;font-size:14px;margin:18px 0 8px}label.lab:first-child{margin-top:0}
+textarea,input[type=text],input[type=password],select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:13px 15px;outline:none}
+textarea{min-height:118px;resize:vertical}textarea:focus,input:focus,select:focus{border-color:var(--muted)}
+.optrow{display:flex;gap:8px;flex-wrap:wrap}
+.opt{background:var(--chip);border:1px solid var(--line);color:var(--text);padding:8px 15px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px}
+.opt.on{background:var(--btn);color:var(--btntext)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btnrow .btn{flex:1;min-width:130px}
+.note{color:var(--muted);font-size:13px;margin-top:14px;text-align:center}
+.result-box{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px;white-space:pre-wrap;word-break:break-word;min-height:180px;max-height:560px;overflow:auto}
+.result-box:empty::before{content:"Your result will appear here. Generate, then Copy or Download — post it yourself, no account connect.";color:var(--muted)}
+.status{font-size:14px;margin-top:12px;min-height:22px}.status.err{color:var(--bad)}.status.ok{color:var(--good)}
+canvas.preview,img.preview,video.preview{width:100%;margin:0 auto;border-radius:16px;border:1px solid var(--line);background:#000;display:block}
+.thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.thumb-grid figure{margin:0}.thumb-grid img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.thumb-grid figcaption{display:flex;gap:6px;margin-top:6px}.thumb-grid .btn{flex:1;padding:7px 8px;font-size:13px}
+progress{width:100%;height:10px;accent-color:var(--text)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}.step b.num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--btn);color:var(--btntext);margin-bottom:12px}
+.result-item{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.result-item pre{white-space:pre-wrap;max-height:140px;overflow:auto;color:var(--muted);font-family:inherit;margin:8px 0}
+footer{border-top:1px solid var(--line);padding:36px 0 50px;color:var(--muted);font-size:14px}
+footer .cols{display:flex;gap:40px;flex-wrap:wrap}footer button{background:none;border:0;color:var(--muted);cursor:pointer;padding:3px 0;display:block;text-align:left}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--btn);color:var(--btntext);padding:12px 22px;border-radius:999px;font-weight:800;z-index:99;transition:.25s;opacity:0}
+.toast.show{transform:translateX(-50%);opacity:1}
+.hidden{display:none!important}
+#vid-canvas,#vid-player{width:auto;max-width:100%;height:min(560px,70vh)}
+iframe.code-preview{width:100%;height:460px;border:1px solid var(--line);border-radius:16px;background:#fff}
+@media(max-width:900px){.tool-layout{grid-template-columns:1fr}.navlinks{display:none}.nav{gap:10px}.nav>.btn{display:none}.logo{font-size:19px;margin-right:auto}.hero{padding-top:44px}.searchbar{border-radius:22px;flex-direction:column}.searchbar .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#" onclick="showView('home');return false"><span class="logo-mark">V</span>ViralPost</a>
+<nav class="navlinks" id="navlinks">
+<button data-view="home" class="active" onclick="showView('home')">Home</button>
+<button data-view="home" onclick="showView('home');document.getElementById('tools').scrollIntoView()">Tools</button>
+<button data-view="results" onclick="showView('results')">My Results</button>
+<button data-view="key" onclick="showView('key')">Key Setup</button>
+<button data-view="settings" onclick="showView('settings')">Settings</button>
+</nav>
+<div class="theme-toggle" role="group" aria-label="Theme">
+<button id="theme-dark" onclick="setTheme('dark')">Dark</button>
+<button id="theme-white" onclick="setTheme('light')">White</button>
+</div>
+<button class="btn btn-sm" onclick="showView('key')">Start Free</button>
+</div></header>
+
+<main class="wrap">
+<!-- HOME -->
+<section id="view-home" class="view active">
+<div class="hero">
+<div class="eyebrow">FREE TOOLS FOR CREATORS</div>
+<h1>Make posts that get clicks.</h1>
+<p>Titles, hooks, captions, thumbnails, pics and 1-minute videos in seconds. No account connect. Copy or download, post yourself.</p>
+<div class="searchbar"><input id="search" type="text" placeholder="Search a tool… e.g. thumbnail" oninput="renderTools()"><button class="btn" onclick="document.getElementById('tools').scrollIntoView()">Search</button></div>
+<div class="chips" id="cat-chips"></div>
+<div class="stats">
+<div><b id="stat-tools">34</b>free tools</div>
+<div><b>$0</b>to start</div>
+<div><b>1 min</b>video maker</div>
+<div><b>0</b>accounts to connect</div>
+</div>
+</div>
+<h2 class="section-title" id="tools">All tools</h2>
+<p class="section-sub">Browser tools work instantly. AI tools use your own free Gemini key — it stays in your browser.</p>
+<div class="grid" id="tool-grid"></div>
+<h2 class="section-title">How it works</h2>
+<p class="section-sub">Faster than connect-everything tools: nothing to link, nothing to approve.</p>
+<div class="steps">
+<div class="step"><b class="num">1</b><h3>Pick a tool</h3><p>Thumbnail, title, pic, video — 34 tools, no sign-up wall.</p></div>
+<div class="step"><b class="num">2</b><h3>Add your free Gemini key</h3><p>One minute in Google AI Studio. Your key is saved only in your browser, never on our server — we have no server.</p></div>
+<div class="step"><b class="num">3</b><h3>Copy or download</h3><p>Post it yourself wherever you want. No YouTube, Blogger or social connect, ever.</p></div>
+</div>
+<p class="note">No YouTube / social connect &nbsp;•&nbsp; Your Gemini key stays in your browser &nbsp;•&nbsp; $0 to start</p>
+<div style="height:50px"></div>
+</section>
+
+<!-- TOOL -->
+<section id="view-tool" class="view">
+<div class="tool-head"><button class="btn btn-ghost btn-sm" onclick="showView('home')">← All tools</button>
+<h2 id="tool-title" style="margin-top:16px"></h2><p id="tool-desc"></p></div>
+<div class="tool-layout">
+<div class="panel" id="tool-inputs"></div>
+<div class="panel" id="tool-output"></div>
+</div>
+</section>
+
+<!-- RESULTS -->
+<section id="view-results" class="view">
+<div class="tool-head"><h2>My Results</h2><p>Saved only in this browser. Copy or download again anytime.</p></div>
+<div class="btnrow" style="max-width:420px;margin-bottom:20px"><button class="btn btn-ghost" onclick="clearResults()">Clear all</button></div>
+<div id="results-list" style="padding-bottom:70px"></div>
+</section>
+
+<!-- KEY SETUP -->
+<section id="view-key" class="view">
+<div class="tool-head"><h2>Gemini Key Setup</h2><p>Your own free key. It stays in your browser — ViralPost has no server to send it to.</p></div>
+<div class="steps">
+<div class="step"><b class="num">1</b><h3>Open Google AI Studio</h3><p>Sign in with any Google account and create a free API key.</p><p><a class="btn btn-sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get free key ↗</a></p></div>
+<div class="step"><b class="num">2</b><h3>Paste it below</h3><p>Saved in this browser only (local storage). Never share your key with anyone.</p></div>
+<div class="step"><b class="num">3</b><h3>Test &amp; generate</h3><p>Every AI tool now runs on your free quota. No key? Browser tools and demo results still work.</p></div>
+</div>
+<div class="panel" style="max-width:720px;margin-bottom:70px">
+<label class="lab" for="key-input">Your Gemini API key</label>
+<input type="password" id="key-input" placeholder="Paste key here" autocomplete="off">
+<div class="btnrow">
+<button class="btn" onclick="saveKey()">Save key</button>
+<button class="btn btn-ghost" onclick="testKey()">Test key</button>
+<button class="btn btn-ghost" onclick="removeKey()">Remove key</button>
+</div>
+<div class="status" id="key-status"></div>
+<p class="note">Free-tier limits are set by Google and can change. If a tool says limit finished, wait for reset or check your key. Do not paste private or sensitive text into AI tools.</p>
+</div>
+</section>
+
+<!-- SETTINGS -->
+<section id="view-settings" class="view">
+<div class="tool-head"><h2>Settings</h2><p>Theme, output language and AI model — saved in this browser.</p></div>
+<div class="panel" style="max-width:720px;margin-bottom:70px">
+<label class="lab">Theme</label>
+<div class="optrow"><button class="opt" id="set-dark" onclick="setTheme('dark')">Dark</button><button class="opt" id="set-white" onclick="setTheme('light')">White</button></div>
+<label class="lab" for="set-lang">AI output language</label>
+<select id="set-lang" onchange="saveSettings()"><option>English</option><option>Urdu (Roman)</option><option>Urdu</option><option>Hindi (Roman)</option><option>Arabic</option><option>Spanish</option></select>
+<label class="lab" for="set-model">Text model</label>
+<input type="text" id="set-model" onchange="saveSettings()">
+<label class="lab" for="set-imgmodel">Image model</label>
+<input type="text" id="set-imgmodel" onchange="saveSettings()">
+<div class="status ok" id="set-status"></div>
+<p class="note">If Google retires a model, type the new model name here — no site update needed.</p>
+</div>
+</section>
+
+<!-- PRIVACY -->
+<section id="view-privacy" class="view">
+<div class="tool-head"><h2>Privacy &amp; Terms</h2></div>
+<div class="panel" style="margin-bottom:70px">
+<p><b>Your key:</b> stored only in your browser's local storage and sent only to Google's Gemini API when you press Generate. ViralPost has no backend server and never receives your key, your text, or your files.</p>
+<p><b>Your files:</b> photos you upload are processed in your browser for thumbnails, pics and videos. They are not uploaded to us.</p>
+<p><b>Google free tier:</b> Google may use free-tier prompts to improve its services. Do not enter private, personal or sensitive information.</p>
+<p><b>No account connect:</b> ViralPost never asks for YouTube, Blogger, Facebook, Instagram or any social login, and never posts for you. You copy or download and post yourself, so your accounts stay safe.</p>
+<p><b>Results:</b> AI output can be wrong. Check facts, prices and claims before posting. You own what you make here; you are responsible for what you publish.</p>
+<p><b>Ads:</b> this site may show ads to stay free. Never click ads on your own site visits repeatedly — invalid traffic can close ad accounts.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap cols">
+<div><a class="logo" href="#" onclick="showView('home');return false"><span class="logo-mark">V</span>ViralPost</a>
+<p>Free creator tools.<br>Copy or download. Post yourself.</p></div>
+<div><b>Tools</b>
+<button onclick="openTool('thumbnail')">Thumbnail Maker</button>
+<button onclick="openTool('title')">Title Generator</button>
+<button onclick="openTool('pic')">Pic Generator</button>
+<button onclick="openTool('video')">Video Generator</button></div>
+<div><b>Site</b>
+<button onclick="showView('key')">Gemini Key Setup</button>
+<button onclick="showView('results')">My Results</button>
+<button onclick="showView('settings')">Settings</button>
+<button onclick="showView('privacy')">Privacy &amp; Terms</button></div>
+</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast("Copied")}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Copied")}}
+function download(name,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function downloadText(name,text,type="text/plain"){download(name,new Blob([text],{type}))}
+
+/* ---------- settings / theme / key ---------- */
+const store={get(k,d){try{const v=localStorage.getItem("vp_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){localStorage.setItem("vp_"+k,JSON.stringify(v))}};
+function setTheme(t){document.documentElement.dataset.theme=t;store.set("theme",t);
+ $("theme-dark").classList.toggle("on",t==="dark");$("theme-white").classList.toggle("on",t!=="dark");
+ $("set-dark").classList.toggle("on",t==="dark");$("set-white").classList.toggle("on",t!=="dark")}
+function getKey(){return store.get("gemini_key","")}
+function saveKey(){const k=$("key-input").value.trim();if(!k){keyStatus("Paste your key first.","err");return}store.set("gemini_key",k);$("key-input").value="";keyStatus("Key saved in this browser. Press Test key.","ok")}
+function removeKey(){localStorage.removeItem("vp_gemini_key");keyStatus("Key removed from this browser.","ok")}
+function keyStatus(m,c){const s=$("key-status");s.textContent=m;s.className="status "+(c||"")}
+async function testKey(){const k=getKey()||$("key-input").value.trim();if(!k){keyStatus("No key saved yet.","err");return}
+ keyStatus("Testing…");try{const r=await geminiText("Reply with exactly: OK",k);keyStatus("Key works ✓ Gemini replied: "+r.slice(0,40),"ok")}catch(e){keyStatus("Key test failed: "+e.message,"err")}}
+function saveSettings(){store.set("lang",$("set-lang").value);store.set("model",$("set-model").value.trim()||"gemini-3.5-flash-lite");store.set("imgmodel",$("set-imgmodel").value.trim()||"gemini-2.5-flash-image");$("set-status").textContent="Saved ✓"}
+function settings(){return{lang:store.get("lang","English"),model:store.get("model","gemini-3.5-flash-lite"),imgmodel:store.get("imgmodel","gemini-2.5-flash-image")}}
+
+/* ---------- Gemini ---------- */
+async function geminiText(prompt,keyOverride){
+ const key=keyOverride||getKey();if(!key)throw new Error("NO_KEY");
+ const model=settings().model;
+ const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
+  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
+  body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.9,maxOutputTokens:4096}})});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok){const m=(data.error&&data.error.message)||("HTTP "+res.status);
+  if(res.status===429)throw new Error("Free limit finished for now. Wait for reset or check your key. ("+m+")");
+  throw new Error(m)}
+ const parts=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts||[];
+ const text=parts.map(p=>p.text||"").join("").trim();
+ if(!text)throw new Error("Gemini returned an empty result. Try again.");
+ return text}
+async function geminiImage(prompt){
+ const key=getKey();if(!key)throw new Error("NO_KEY");
+ const model=settings().imgmodel;
+ const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
+  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
+  body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:["IMAGE"]}})});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok)throw new Error((data.error&&data.error.message)||("HTTP "+res.status));
+ const parts=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts||[];
+ const img=parts.find(p=>p.inlineData&&p.inlineData.data);
+ if(!img)throw new Error("No image returned by this model.");
+ return "data:"+(img.inlineData.mimeType||"image/png")+";base64,"+img.inlineData.data}
+
+/* ---------- results ---------- */
+function saveResult(tool,text){const r=store.get("results",[]);r.unshift({tool,text:String(text).slice(0,8000),at:new Date().toLocaleString()});store.set("results",r.slice(0,50))}
+function renderResults(){const r=store.get("results",[]);$("results-list").innerHTML=r.length?r.map((x,i)=>
+ `<div class="result-item"><b>${esc(x.tool)}</b> <span style="color:var(--muted)">${esc(x.at)}</span><pre>${esc(x.text)}</pre>
+ <div class="btnrow" style="margin-top:8px"><button class="btn btn-ghost btn-sm" onclick="copyText(store.get('results',[])[${i}].text)">Copy</button>
+ <button class="btn btn-ghost btn-sm" onclick="downloadText('viralpost-result.txt',store.get('results',[])[${i}].text)">Download</button></div></div>`).join("")
+ :'<div class="panel">No results yet. Open a tool and press Generate.</div>'}
+function clearResults(){store.set("results",[]);renderResults();toast("Cleared")}
+
+/* ---------- tools catalogue ---------- */
+const CATS=["All","Creator","Pic & Video","Makers","Write"];
+const TOOLS=[
+{id:"thumbnail",icon:"IMG",cat:"Creator",tag:"FREE",name:"Thumbnail Maker",desc:"Photo + big title. 1280×720 download.",kind:"thumbnail"},
+{id:"title",icon:"T",cat:"Creator",tag:"BYOK",name:"Viral Title Generator",desc:"10 click-worthy titles from one topic.",kind:"text",input:"Your video / post topic",example:"I tried waking up at 5 AM for 30 days",opts:{Style:["Curiosity","Number","Emotion","Shock"]},
+ prompt:(i,o,l)=>`Write 10 viral titles in ${l} for: "${i}". Style: ${o.Style}. Short, curiosity-driven, no clickbait lies, no ALL CAPS spam. Numbered list only.`,
+ demo:i=>[1,2,3,4,5,6,7,8,9,10].map(n=>`${n}. ${["Nobody Tells You This About","I Tried","The Truth About","7 Days of","Stop Doing This:","What Happened When I Tried","The Beginner Guide to","Why Everyone Is Wrong About","My Honest Result:","Watch This Before"][n-1]} ${i}`).join("\n")},
+{id:"hook",icon:"!",cat:"Creator",tag:"BYOK",name:"Hook Generator",desc:"First 2 seconds that stop the scroll.",kind:"text",input:"Your video topic",example:"How I learned English speaking at home",opts:{Platform:["Shorts / Reels","TikTok","YouTube"]},
+ prompt:(i,o,l)=>`Write 10 scroll-stopping opening hooks (first 2 seconds) in ${l} for ${o.Platform} about: "${i}". Each under 12 words, spoken style. Numbered list only.`,
+ demo:i=>["Stop scrolling — this changes everything about "+i,"Nobody is telling you this about "+i,"I wasted 2 years before learning this","Watch till the end, the last part is shocking","POV: you finally understand "+i,"This one mistake is killing your results","Day 1 of proving everyone wrong","If you are a beginner, listen carefully","The result surprised even me","Do NOT start "+i+" before watching this"].map((h,n)=>(n+1)+". "+h).join("\n")},
+{id:"caption",icon:"#",cat:"Creator",tag:"BYOK",name:"Caption + Hashtags",desc:"Caption, hashtags and pinned comment.",kind:"text",input:"What is your post / video about?",example:"Morning workout transformation, day 30 result",opts:{Platform:["Instagram","Facebook","TikTok","YouTube Shorts"],Tone:["Friendly","Bold","Emotional"]},
+ prompt:(i,o,l)=>`Write in ${l} for ${o.Platform}, ${o.Tone} tone, about: "${i}". Give: 3 caption options, then 15 hashtags, then 1 pinned-comment question that starts debate.`,
+ demo:i=>`Caption options:\n1. ${i} — and this is only the beginning. 🔥\n2. Small steps every day beat big talk. ${i}\n3. Nobody claps in the beginning. Keep going. 💪\n\nHashtags:\n#viral #fyp #creator #motivation #daily #growth #shorts #reels #trending #learn #success #habits #mindset #video #post\n\nPinned comment:\nWhat would YOU do differently? Comment below 👇`},
+{id:"script",icon:"▶",cat:"Creator",tag:"BYOK",name:"Script Writer",desc:"30/60 second script with hooks inside.",kind:"text",input:"Video topic",example:"Why rich people wake up early",opts:{Length:["30 seconds","60 seconds","3 minutes"]},
+ prompt:(i,o,l)=>`Write a ${o.Length} spoken video script in ${l} about: "${i}". Structure: 2-second hook, 3 fast points with a mini-hook before each, emotional ending, final debate question for comments. Mark [HOOK], [POINT 1] etc.`,
+ demo:i=>`[HOOK] Stop! ${i} — the truth will shock you.\n[POINT 1] First, most people start wrong. They copy others instead of understanding the basics.\n[MINI-HOOK] But wait, the second point is where everything changes.\n[POINT 2] Small daily action beats one big day. Consistency is the real secret.\n[POINT 3] And finally, measure your result every week. What gets measured, grows.\n[ENDING] Your future self is watching you right now. Make him proud.\n[QUESTION] Do you agree or not? Comment your answer.`},
+{id:"thumbtext",icon:"Aa",cat:"Creator",tag:"BYOK",name:"Thumbnail Text Ideas",desc:"3–5 word texts that get the click.",kind:"text",input:"Video topic / title",example:"I survived 24 hours in a haunted house",opts:{Style:["Shock","Curiosity","Result"]},
+ prompt:(i,o,l)=>`Give 12 thumbnail text ideas in ${l} for: "${i}". Style ${o.Style}. Each 2-5 words, big readable words only. Numbered list.`,
+ demo:i=>["24 HOURS!","I SURVIVED","SHOCKING RESULT","NOBODY EXPECTED","DAY 30","IT WORKED!","STOP THIS","REAL TRUTH","BEFORE / AFTER","WATCH END","BIG MISTAKE","FINALLY DONE"].map((t,n)=>(n+1)+". "+t).join("\n")+" — for: "+i},
+{id:"description",icon:"≡",cat:"Creator",tag:"BYOK",name:"Description + Tags",desc:"YouTube description, tags, chapters.",kind:"text",input:"Video topic and main points",example:"5 AM routine for students: energy, study, health",opts:{},
+ prompt:(i,o,l)=>`Write a YouTube description in ${l} for: "${i}". Include: 2-line hook, what viewer learns (bullets), chapters with timestamps 00:00, call to action, then 20 comma-separated tags.`,
+ demo:i=>`${i} — full honest breakdown in this video.\n\nWhat you will learn:\n• The simple starting point\n• The mistake everyone makes\n• The exact daily system\n\n00:00 Hook\n00:30 The problem\n02:00 The system\n05:00 Result\n\nSubscribe for daily creator tools.\n\nTags: ${i.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(" ").filter(Boolean).join(", ")}, viral, tutorial, beginner, guide, tips, 2026`},
+{id:"post",icon:"✎",cat:"Creator",tag:"BYOK",name:"Post Generator",desc:"Ready post text. Copy, post yourself.",kind:"text",input:"Post topic",example:"My new free thumbnail tool is live",opts:{Platform:["Facebook","Instagram","X / Twitter","LinkedIn"]},
+ prompt:(i,o,l)=>`Write a ready-to-post ${o.Platform} post in ${l} about: "${i}". Strong first line, short lines, emojis where natural, question at end, 5 hashtags.`,
+ demo:i=>`🚀 ${i}\n\nI built this for creators who waste hours on small things.\nFast. Free. No account connect.\n\nTry it, make your post, and tell me your result 👇\n\n#creator #freetools #viral #content #growth`},
+{id:"idea",icon:"💡",cat:"Creator",tag:"BYOK",name:"Idea Generator",desc:"20 video/post ideas for your niche.",kind:"text",input:"Your niche",example:"Fitness for beginners at home",opts:{},
+ prompt:(i,o,l)=>`Give 20 viral video/post ideas in ${l} for niche: "${i}". Mix: beginner mistakes, challenges, before/after, myths, series ideas. Numbered, one line each.`,
+ demo:i=>[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].map(n=>`${n}. ${["7 beginner mistakes in","30-day challenge:","Before vs after:","Myth vs truth:","Day in my life:","Cheap vs expensive:","What I wish I knew:","5-minute routine for","Rating viral hacks:","Answering comments:"][n%10]} ${i}`).join("\n")},
+{id:"rewriter",icon:"↻",cat:"Write",tag:"BYOK",name:"Rewriter",desc:"Old caption/script, fresh style.",kind:"text",input:"Paste your text",example:"Our shop sells shoes. Shoes are good quality. Visit our shop today.",opts:{Style:["Viral","Professional","Simple","Emotional"]},
+ prompt:(i,o,l)=>`Rewrite this text in ${l}, ${o.Style} style, same meaning, stronger words:\n\n${i}`,
+ demo:i=>"Fresh version:\n\n"+i.replace(/\s+/g," ").trim()+"\n\n(Add your Gemini key for a real AI rewrite in viral, professional, simple or emotional style.)"},
+{id:"pic",icon:"🖼",cat:"Pic & Video",tag:"BYOK",name:"Pic Generator",desc:"AI images with your Gemini key. Download PNG.",kind:"pic"},
+{id:"video",icon:"🎬",cat:"Pic & Video",tag:"BYOK",name:"Video Generator",desc:"Up to 1-minute video made in your browser.",kind:"video"},
+{id:"imageprompt",icon:"✦",cat:"Pic & Video",tag:"BYOK",name:"Image Prompt Generator",desc:"Ready prompts for AI image tools.",kind:"text",input:"Image idea",example:"A boy studying at night with a lamp, cinematic",opts:{Style:["Photo","Cartoon","3D","Anime"]},
+ prompt:(i,o,l)=>`Write 5 detailed AI image prompts in English for: "${i}". Style: ${o.Style}. Each with subject, scene, light, camera, mood, quality words. Numbered.`,
+ demo:i=>[1,2,3,4,5].map(n=>`${n}. ${i}, ${["cinematic lighting, ultra detailed, 85mm lens","soft morning light, shallow depth of field","dramatic contrast, movie poster style","clean background, studio light, sharp focus","golden hour glow, emotional mood, 4K"][n-1]}, high quality`).join("\n")},
+{id:"videoprompt",icon:"🎞",cat:"Pic & Video",tag:"BYOK",name:"Video Prompt Generator",desc:"Scene-by-scene AI video prompts.",kind:"text",input:"Video idea",example:"A creator shows a phone, camera zooms in, confetti falls",opts:{Length:["10 seconds","30 seconds","60 seconds"]},
+ prompt:(i,o,l)=>`Write scene-by-scene AI video prompts in English for a ${o.Length} video: "${i}". Each scene: visual, camera movement, action, mood, duration.`,
+ demo:i=>`Scene 1 (0-3s): Wide shot — ${i}. Camera slowly pushes in, bright natural light.\nScene 2 (3-7s): Close-up detail, smooth zoom, excited mood.\nScene 3 (7-10s): Final hero shot, confetti / light flare, happy ending, hold 1 second for text.`},
+{id:"keyword",icon:"🔍",cat:"Creator",tag:"BYOK",name:"Keyword / SEO Finder",desc:"Keywords people actually search.",kind:"text",input:"Topic / niche",example:"free thumbnail maker",opts:{},
+ prompt:(i,o,l)=>`Give SEO keywords in ${l} for: "${i}". Groups: main keywords (10), long-tail (10), question keywords (10), low-competition ideas (5).`,
+ demo:i=>`Main: ${i}, ${i} online, ${i} free, best ${i}\nLong-tail: ${i} for beginners, ${i} without watermark, ${i} on mobile\nQuestions: how to use ${i}, is ${i} free, which ${i} is best\nLow competition: ${i} 2026, ${i} for shorts, ${i} urdu`},
+{id:"subtitle",icon:"CC",cat:"Pic & Video",tag:"FREE",name:"Subtitle Maker",desc:"Text to SRT subtitles. No key needed.",kind:"subtitle"},
+{id:"carousel",icon:"▦",cat:"Pic & Video",tag:"FREE",name:"Carousel Maker",desc:"Text to swipe slides. Download each.",kind:"carousel"},
+{id:"poster",icon:"📌",cat:"Pic & Video",tag:"FREE",name:"Pin & Poster Maker",desc:"Pinterest pin, poster, story sizes.",kind:"poster"},
+{id:"website",icon:"🌐",cat:"Makers",tag:"BYOK",name:"Website Maker",desc:"Describe it, get a full website file.",kind:"text",input:"What website do you want?",example:"A bakery website with menu and order button",opts:{},out:"html",
+ prompt:(i,o,l)=>`Build a complete single-file HTML website for: "${i}". Modern black/white design, responsive, inline CSS+JS only, no external files. Output ONLY the HTML code, no explanation.`,
+ demo:i=>`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(i)}</title><style>body{font-family:Arial;margin:0;background:#0a0a0a;color:#fff}header{padding:80px 20px;text-align:center}h1{font-size:48px}.btn{background:#fff;color:#000;padding:14px 28px;border-radius:99px;text-decoration:none;font-weight:bold}section{max-width:900px;margin:auto;padding:40px 20px}.card{background:#171717;border-radius:16px;padding:24px;margin:16px 0}</style></head><body><header><h1>${esc(i)}</h1><p>Welcome — made with ViralPost Website Maker.</p><a class="btn" href="#order">Order Now</a></header><section><div class="card"><h2>About us</h2><p>Add your Gemini key in ViralPost for a full AI-built website with your real content.</p></div><div class="card" id="order"><h2>Contact</h2><p>WhatsApp / phone / address here.</p></div></section></body></html>`},
+{id:"game",icon:"🎮",cat:"Makers",tag:"BYOK",name:"Game Maker",desc:"Playable browser game from one idea.",kind:"text",input:"Game idea",example:"Snake game with score and speed levels",opts:{},out:"html",
+ prompt:(i,o,l)=>`Build a complete playable single-file HTML game: "${i}". Inline CSS+JS, keyboard and touch controls, score display. Output ONLY HTML code.`,
+ demo:i=>`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(i)}</title><style>body{background:#0a0a0a;color:#fff;font-family:Arial;text-align:center}canvas{background:#171717;border-radius:12px;max-width:92vw}</style></head><body><h2>${esc(i)}</h2><p>Click the moving target! Score: <b id="s">0</b></p><canvas id="c" width="480" height="360"></canvas><script>const c=document.getElementById('c'),x=c.getContext('2d');let s=0,tx=200,ty=150;function draw(){x.clearRect(0,0,480,360);x.fillStyle='#ffd166';x.beginPath();x.arc(tx,ty,26,0,7);x.fill()}c.onclick=e=>{const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*480/r.width,my=(e.clientY-r.top)*360/r.height;if(Math.hypot(mx-tx,my-ty)<30){s++;document.getElementById('s').textContent=s;tx=40+Math.random()*400;ty=40+Math.random()*280;draw()}};draw()<\/script></body></html>`},
+{id:"app",icon:"📱",cat:"Makers",tag:"BYOK",name:"App Maker",desc:"Web app prototype from one idea.",kind:"text",input:"App idea",example:"Expense tracker with categories and total",opts:{},out:"html",
+ prompt:(i,o,l)=>`Build a complete single-file HTML web app: "${i}". Inline CSS+JS, localStorage saving, mobile friendly, black/white design. Output ONLY HTML code.`,
+ demo:i=>`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(i)}</title><style>body{font-family:Arial;background:#0a0a0a;color:#fff;max-width:520px;margin:auto;padding:24px}input,button{padding:12px;border-radius:10px;border:1px solid #333;width:100%;margin:6px 0}button{background:#fff;color:#000;font-weight:bold}.item{background:#171717;padding:14px;border-radius:12px;margin:8px 0}</style></head><body><h2>${esc(i)}</h2><input id="t" placeholder="Type here"><button onclick="add()">Add</button><div id="list"></div><script>let d=JSON.parse(localStorage.getItem('app')||'[]');function show(){document.getElementById('list').innerHTML=d.map(x=>'<div class=item>'+x+'</div>').join('')}function add(){const v=document.getElementById('t').value.trim();if(!v)return;d.unshift(v);localStorage.setItem('app',JSON.stringify(d));show()}show()<\/script></body></html>`},
+{id:"pdfdocs",icon:"📄",cat:"Makers",tag:"BYOK",name:"PDF / Docs Maker",desc:"Document text, download and print to PDF.",kind:"text",input:"Document topic",example:"Business proposal for a small cafe",opts:{Type:["Proposal","Letter","Report","Notes"]},out:"doc",
+ prompt:(i,o,l)=>`Write a complete ${o.Type} document in ${l} about: "${i}". Clear headings, professional tone, ready to send.`,
+ demo:i=>`${i.toUpperCase()}\n\nIntroduction\nThis document explains the plan, the benefit and the next step in simple words.\n\nMain points\n1. The problem and who it affects.\n2. Our solution and why it works.\n3. Price, time and what happens next.\n\nConclusion\nAdd your Gemini key in ViralPost for a full AI-written document on your exact topic.`},
+{id:"presentation",icon:"📊",cat:"Makers",tag:"BYOK",name:"Presentation Maker",desc:"Slide-by-slide deck outline.",kind:"text",input:"Presentation topic",example:"How AI tools help small businesses",opts:{Slides:["5 slides","8 slides","12 slides"]},
+ prompt:(i,o,l)=>`Create a ${o.Slides} presentation in ${l} about: "${i}". For each slide: title, 3 short bullets, speaker note.`,
+ demo:i=>[1,2,3,4,5].map(n=>`Slide ${n}: ${["Title — ","The Problem — ","The Solution — ","Proof / Example — ","Next Step — "][n-1]}${i}\n• Key point one\n• Key point two\n• Key point three\nSpeaker note: explain in simple words, one story.`).join("\n\n")},
+{id:"spreadsheet",icon:"▤",cat:"Makers",tag:"BYOK",name:"Spreadsheet Maker",desc:"Table you can open in Excel / Sheets.",kind:"text",input:"What table do you need?",example:"Monthly expense tracker with categories",opts:{},out:"csv",
+ prompt:(i,o,l)=>`Create a CSV spreadsheet for: "${i}". First row headers, then 10 example rows. Output ONLY CSV, no explanation.`,
+ demo:i=>"Item,Category,Amount,Date,Notes\nExample item,General,100,2026-01-01,Edit me\nSecond item,General,250,2026-01-02,Add your Gemini key for a full table"},
+{id:"resume",icon:"🧾",cat:"Makers",tag:"BYOK",name:"Resume Helper",desc:"Strong resume text from your details.",kind:"text",input:"Your job, skills, experience",example:"Web designer, 2 years, HTML CSS, made 20 websites",opts:{},out:"doc",
+ prompt:(i,o,l)=>`Write a strong one-page resume in ${l} from these details: "${i}". Sections: Summary, Skills, Experience (action verbs, numbers), Education placeholder. Do not invent employers.`,
+ demo:i=>`RESUME\n\nSummary\n${i}\n\nSkills\n• List your top skills here\n• Tools you use daily\n\nExperience\n• Delivered real work with measurable results\n• Fast, reliable, client-focused\n\n(Add your Gemini key for a polished AI resume.)`},
+{id:"logo",icon:"◆",cat:"Makers",tag:"FREE",name:"Logo Maker",desc:"Brand logo PNG, 4 styles.",kind:"logo"},
+{id:"song",icon:"🎵",cat:"Makers",tag:"BYOK",name:"Song Maker",desc:"Lyrics + melody you can download.",kind:"song"},
+{id:"voice",icon:"🔊",cat:"Makers",tag:"FREE",name:"Voice Maker",desc:"Type text, hear it spoken.",kind:"voice"},
+{id:"story",icon:"📖",cat:"Write",tag:"BYOK",name:"Story Writer",desc:"Short emotional story with hook.",kind:"text",input:"Story idea",example:"A poor boy who returns a lost wallet",opts:{Length:["Short","Medium"]},
+ prompt:(i,o,l)=>`Write a ${o.Length.toLowerCase()} emotional story in ${l} about: "${i}". Strong first line hook, simple words, surprising kind ending.`,
+ demo:i=>`Nobody noticed him that day — until the last minute.\n\n${i}. He had every reason to walk away. Life had not been kind to him, and nobody would have known.\n\nBut he stopped. He chose the harder, honest road.\n\nThat one small choice changed two lives forever — his, and the stranger who never forgot it.\n\n(Add your Gemini key for a full AI story.)`},
+{id:"code",icon:"</>",cat:"Makers",tag:"BYOK",name:"Code Helper",desc:"Write, fix and explain code.",kind:"text",input:"What code do you need / paste broken code",example:"JavaScript function to format money in PKR",opts:{Task:["Write code","Fix code","Explain code"]},
+ prompt:(i,o,l)=>`${o.Task} for this request. Answer in ${l} with clean code in a code block and a short explanation:\n\n${i}`,
+ demo:i=>"```js\n// "+i.replace(/\n/g," ")+"\nfunction main(){\n  // Add your Gemini key in ViralPost\n  // for full AI-written, fixed or explained code.\n  return 'ready';\n}\n```"},
+{id:"translator",icon:"🌍",cat:"Write",tag:"BYOK",name:"Translator",desc:"Translate with natural meaning.",kind:"text",input:"Text to translate",example:"Welcome to my channel, today we learn something new",opts:{To:["Urdu (Roman)","English","Urdu","Arabic","Hindi (Roman)","Spanish"]},
+ prompt:(i,o,l)=>`Translate this text to ${o.To}. Natural meaning, not word-by-word. Output only the translation:\n\n${i}`,
+ demo:i=>"(Demo — add your Gemini key for real translation)\n\n"+i},
+{id:"writer",icon:"✍",cat:"Write",tag:"BYOK",name:"AI Writer",desc:"Article, essay or blog post.",kind:"text",input:"Writing topic",example:"Benefits of waking up early for students",opts:{Type:["Article","Essay","Blog post","Product description"]},
+ prompt:(i,o,l)=>`Write a ${o.Type} in ${l} about: "${i}". Hook opening, clear headings, simple words, strong ending.`,
+ demo:i=>`${i}\n\nMost people ignore this topic — and that is exactly why it matters.\n\nThe main idea is simple: small daily action, done honestly, beats big plans that never start. Start with one step today, measure the result this week, and improve next week.\n\n(Add your Gemini key for a full AI-written piece.)`},
+{id:"summarizer",icon:"☰",cat:"Write",tag:"BYOK",name:"Summarizer",desc:"Long text to short clear points.",kind:"text",input:"Paste long text",example:"Paste a long article or video transcript here",opts:{Style:["Bullet points","Short paragraph","For a child"]},
+ prompt:(i,o,l)=>`Summarize this in ${l} as ${o.Style}. Keep every important fact and number:\n\n${i}`,
+ demo:i=>{const s=i.replace(/\s+/g," ").trim();return "Summary (demo):\n• "+s.slice(0,220)+(s.length>220?"…":"")+"\n• Add your Gemini key for a smart summary with all key points."}},
+{id:"transcribe",icon:"🎙",cat:"Write",tag:"FREE",name:"Transcribe (Mic)",desc:"Speak, get text. Chrome recommended.",kind:"transcribe"},
+];
+</script>
+<script>
+/* ---------- views & home ---------- */
+let activeCat="All",currentTool=null,optState={},lastResult="";
+function showView(v){document.querySelectorAll(".view").forEach(s=>s.classList.remove("active"));
+ $("view-"+v).classList.add("active");
+ document.querySelectorAll("#navlinks button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
+ if(v==="results")renderResults();
+ if(v==="key")keyStatus(getKey()?"Key saved in this browser ✓":"No key saved yet. Browser tools + demo results still work.",getKey()?"ok":"");
+ window.scrollTo({top:0,behavior:"smooth"})}
+function renderCats(){$("cat-chips").innerHTML=CATS.map(c=>`<button class="chip ${c===activeCat?"on":""}" onclick="activeCat='${c}';renderCats();renderTools()">${c}</button>`).join("")}
+function renderTools(){const q=($("search").value||"").toLowerCase();
+ const list=TOOLS.filter(t=>(activeCat==="All"||t.cat===activeCat)&&(!q||(t.name+" "+t.desc+" "+t.cat).toLowerCase().includes(q)));
+ $("tool-grid").innerHTML=list.length?list.map(t=>`<button class="card" onclick="openTool('${t.id}')">
+  <span class="tag">${t.tag}</span><span class="icon">${t.icon}</span><h3>${t.name}</h3><p>${t.desc}</p><span class="open">Open tool &gt;</span></button>`).join("")
+ :'<div class="panel">No tool found. Try: thumbnail, title, video, pic.</div>';
+ $("stat-tools").textContent=TOOLS.length}
+function optRow(name,values){return `<label class="lab">${name}</label><div class="optrow" data-opt="${name}">`+
+ values.map(v=>`<button type="button" class="opt ${optState[name]===v?"on":""}" onclick="pickOpt(this,'${name}','${v.replace(/'/g,"\\'")}')">${v}</button>`).join("")+"</div>"}
+function pickOpt(el,name,v){optState[name]=v;el.parentElement.querySelectorAll(".opt").forEach(b=>b.classList.toggle("on",b===el))}
+function status(m,c){const s=$("tool-status");if(s){s.textContent=m;s.className="status "+(c||"")}}
+function openTool(id){const t=TOOLS.find(x=>x.id===id);if(!t)return;currentTool=t;optState={};lastResult="";
+ $("tool-title").textContent=t.name;$("tool-desc").textContent=t.desc+" No account connect — copy or download, post yourself.";
+ showView("tool");location.hash="tool/"+id;
+ const builders={text:buildTextTool,thumbnail:buildThumbnail,pic:buildPic,video:buildVideo,logo:buildLogo,poster:buildPoster,carousel:buildCarousel,subtitle:buildSubtitle,voice:buildVoice,transcribe:buildTranscribe,song:buildSong};
+ (builders[t.kind]||buildTextTool)(t)}
+
+/* ---------- generic AI text tools ---------- */
+function buildTextTool(t){Object.entries(t.opts||{}).forEach(([k,v])=>optState[k]=v[0]);
+ $("tool-inputs").innerHTML=`<label class="lab" for="tool-input">${esc(t.input)}</label>
+ <textarea id="tool-input" placeholder="Type here…"></textarea>
+ ${Object.entries(t.opts||{}).map(([k,v])=>optRow(k,v)).join("")}
+ <div class="btnrow"><button class="btn" id="gen-btn" onclick="generateTextTool()">Generate</button></div>
+ <div class="btnrow"><button class="btn btn-ghost" onclick="document.getElementById('tool-input').value=currentTool.example||''">Example</button>
+ <button class="btn btn-ghost" onclick="document.getElementById('tool-input').value=''">Clear</button></div>
+ <div class="status" id="tool-status"></div>
+ <p class="note">${getKey()?"Uses your Gemini key • no account connect":"No key yet: demo result first, add free Gemini key for real AI"}</p>`;
+ $("tool-output").innerHTML=`<h3>Result</h3><div class="result-box" id="result-box"></div>
+ <div id="code-preview"></div>
+ <div class="btnrow"><button class="btn" onclick="copyText(lastResult)">Copy</button>
+ <button class="btn btn-ghost" onclick="downloadResult()">Download</button>
+ <button class="btn btn-ghost" onclick="generateTextTool()">Regenerate</button></div>`}
+function cleanCode(s){return s.replace(/^```[a-z]*\n?/i,"").replace(/\n?```\s*$/,"").trim()}
+async function generateTextTool(){const t=currentTool,input=$("tool-input").value.trim();
+ if(!input){status("Type something first, or press Example.","err");return}
+ const btn=$("gen-btn");btn.disabled=true;btn.textContent="Generating…";status("");
+ let out="",demo=false;
+ if(getKey()){try{out=await geminiText(t.prompt(input,optState,settings().lang))}catch(e){out=t.demo(input);demo=true;status("Gemini: "+e.message+" Showing demo result instead.","err")}}
+ else{out=t.demo(input);demo=true;status("Demo result — add your free Gemini key (Key Setup) for real AI.","ok")}
+ if(t.out==="html"||t.out==="csv")out=cleanCode(out);
+ lastResult=out;$("result-box").textContent=out;
+ $("code-preview").innerHTML=t.out==="html"?'<label class="lab">Live preview</label><iframe class="code-preview" sandbox="allow-scripts" srcdoc="'+esc(out)+'"></iframe>':"";
+ saveResult(t.name+(demo?" (demo)":""),out);
+ btn.disabled=false;btn.textContent="Generate";if(!demo)status("Done ✓ Copy or download.","ok")}
+function downloadResult(){if(!lastResult){toast("Generate first");return}const t=currentTool;
+ const map={html:["viralpost.html","text/html"],csv:["viralpost.csv","text/csv"],doc:["viralpost.doc","application/msword"]};
+ const m=map[t.out]||["viralpost-result.txt","text/plain"];downloadText(m[0],lastResult,m[1])}
+
+/* ---------- canvas helpers ---------- */
+const PALETTES=[["#0f2027","#2c5364","#ffd166"],["#1a1a2e","#533483","#e94560"],["#0b3d2e","#1f7a5c","#ffe8a3"],["#2b1055","#7597de","#ffffff"],["#3a1c00","#b5651d","#fff3d6"],["#111111","#444444","#ffffff"]];
+function seedFrom(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h}
+function wrap(ctx,text,x,y,maxW,lineH,maxLines){const words=String(text).split(/\s+/);let line="",lines=[];
+ for(const w of words){const test=line?line+" "+w:w;if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test}
+ if(line)lines.push(line);lines=lines.slice(0,maxLines||6);
+ lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lineH));return lines.length}
+function drawCover(ctx,img,w,h,zoom=1){const s=Math.max(w/img.width,h/img.height)*zoom,dw=img.width*s,dh=img.height*s;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh)}
+function loadFileImage(input){return new Promise((res,rej)=>{const f=input.files&&input.files[0];if(!f)return res(null);
+ const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=URL.createObjectURL(f)})}
+function artCanvas(w,h,prompt,style,variant,img){
+ const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+ const pal=PALETTES[(seedFrom(prompt)+variant)%(PALETTES.length-1)];
+ const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fillRect(0,0,w,h);
+ if(img){drawCover(x,img,w,h);x.fillStyle="rgba(0,0,0,.38)";x.fillRect(0,0,w,h)}
+ else{const rnd=(()=>{let s=seedFrom(prompt)+variant*997;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}})();
+  x.fillStyle=pal[2];x.globalAlpha=.9;x.beginPath();x.arc(w*(.62+rnd()*.25),h*.3,Math.min(w,h)*.16,0,7);x.fill();x.globalAlpha=1;
+  x.fillStyle="rgba(0,0,0,.45)";x.beginPath();x.moveTo(0,h);x.lineTo(w*.38,h*.42);x.lineTo(w*.66,h);x.closePath();x.fill();
+  x.beginPath();x.moveTo(w*.4,h);x.lineTo(w*.78,h*.5);x.lineTo(w,h);x.closePath();x.fill();
+  for(let i=0;i<70;i++){x.fillStyle="rgba(255,255,255,"+(.25+rnd()*.7)+")";x.fillRect(rnd()*w,rnd()*h*.6,3,3)}}
+ x.fillStyle="#fff";x.textAlign="center";x.shadowColor="rgba(0,0,0,.7)";x.shadowBlur=18;
+ x.font="900 "+Math.round(Math.min(w,h)*.085)+"px Arial";
+ wrap(x,prompt,w/2,h*.68,w*.86,Math.min(w,h)*.1,3);
+ x.shadowBlur=0;x.font="700 "+Math.round(Math.min(w,h)*.032)+"px Arial";x.globalAlpha=.85;
+ x.fillText((style||"")+"  •  ViralPost",w/2,h*.94);x.globalAlpha=1;return c}
+function canvasDownload(c,name){c.toBlob(b=>download(name,b),"image/png")}
+
+/* ---------- thumbnail ---------- */
+let thumbImg=null;
+function buildThumbnail(t){optState={Style:"Bold",Accent:"Yellow"};
+ $("tool-inputs").innerHTML=`<label class="lab">Photo (optional)</label><input type="file" id="th-photo" accept="image/*" onchange="thumbPhoto(this)">
+ <label class="lab">Big thumbnail text</label><textarea id="th-title" placeholder="I SURVIVED 24 HOURS">I SURVIVED 24 HOURS</textarea>
+ <label class="lab">Small line (optional)</label><input type="text" id="th-sub" placeholder="shocking result">
+ ${optRow("Style",["Bold","Clean","Outline"])}${optRow("Accent",["Yellow","White","Red"])}
+ <div class="btnrow"><button class="btn" onclick="drawThumbnail()">Generate Thumbnail</button></div>
+ <div class="btnrow"><button class="btn btn-ghost" onclick="thumbImg=null;document.getElementById('th-title').value='DAY 30 RESULT';drawThumbnail()">Example</button>
+ <button class="btn btn-ghost" onclick="thumbImg=null;document.getElementById('th-photo').value='';drawThumbnail()">Remove photo</button></div>
+ <div class="status" id="tool-status"></div><p class="note">Free browser tool • no key • no account connect</p>`;
+ $("tool-output").innerHTML=`<h3>Preview — 1280×720</h3><canvas class="preview" id="th-canvas" width="1280" height="720"></canvas>
+ <div class="btnrow"><button class="btn" onclick="canvasDownload(document.getElementById('th-canvas'),'viralpost-thumbnail.png')">Download PNG</button>
+ <button class="btn btn-ghost" onclick="copyText(document.getElementById('th-title').value)">Copy Text</button></div>`;
+ drawThumbnail()}
+async function thumbPhoto(input){thumbImg=await loadFileImage(input);drawThumbnail()}
+function drawThumbnail(){const c=$("th-canvas");if(!c)return;const x=c.getContext("2d"),w=1280,h=720;
+ const title=($("th-title").value||"YOUR TITLE").toUpperCase(),sub=$("th-sub").value;
+ const accent={Yellow:"#ffd60a",White:"#ffffff",Red:"#ff3b30"}[optState.Accent]||"#ffd60a";
+ if(thumbImg){drawCover(x,thumbImg,w,h);const g=x.createLinearGradient(0,h*.35,0,h);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.82)");x.fillStyle=g;x.fillRect(0,0,w,h)}
+ else{const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,"#101013");g.addColorStop(1,"#2c5364");x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.fillStyle=accent;x.beginPath();x.arc(1030,180,120,0,7);x.fill()}
+ x.textAlign="left";x.fillStyle=accent;x.fillRect(56,h-248,120,14);
+ x.font="900 104px Arial";x.shadowColor="rgba(0,0,0,.85)";x.shadowBlur=optState.Style==="Clean"?6:16;
+ if(optState.Style==="Outline"){x.strokeStyle="#fff";x.lineWidth=3;x.strokeText(title.split(" ").slice(0,3).join(" "),56,h-140,1160)}
+ x.fillStyle="#fff";wrap(x,title,56,h-150,1160,108,2);
+ if(sub){x.font="700 44px Arial";x.fillStyle=accent;x.fillText(sub,58,h-52)}
+ status("Thumbnail ready ✓ Download PNG.","ok")}
+
+/* ---------- pic generator ---------- */
+let picPhoto=null,picCanvases=[];
+function buildPic(t){optState={Size:"Square",Style:"Photo",Images:"4"};
+ $("tool-inputs").innerHTML=`<label class="lab">Describe your image</label><textarea id="pic-prompt" placeholder="A creator filming with a phone, city lights, happy">A creator filming with a phone, city lights, happy ending</textarea>
+ <label class="lab">Your photo (optional, browser art background)</label><input type="file" id="pic-photo" accept="image/*" onchange="picPhotoLoad(this)">
+ ${optRow("Size",["Square","Portrait","Wide","Story"])}${optRow("Style",["Photo","Cartoon","3D","Anime"])}${optRow("Images",["1","2","4"])}
+ <div class="btnrow"><button class="btn" id="pic-btn" onclick="generatePics()">Generate Images</button></div>
+ <div class="btnrow"><button class="btn btn-ghost" onclick="document.getElementById('pic-prompt').value='A mountain sunrise over a lake, cinematic'">Example</button>
+ <button class="btn btn-ghost" onclick="document.getElementById('pic-prompt').value='';picPhoto=null">Clear</button></div>
+ <div class="status" id="tool-status"></div><p class="note">Uses your Gemini key • no account connect • no key = instant browser art</p>`;
+ $("tool-output").innerHTML=`<h3>Images</h3><div class="thumb-grid" id="pic-grid"><div class="note">Press Generate Images.</div></div>
+ <div class="btnrow"><button class="btn btn-ghost" onclick="copyText(document.getElementById('pic-prompt').value)">Copy Prompt</button>
+ <button class="btn btn-ghost" onclick="downloadAllPics()">Download All</button></div>`}
+async function picPhotoLoad(i){picPhoto=await loadFileImage(i);toast("Photo added")}
+function picSize(){return{Square:[1024,1024],Portrait:[960,1200],Wide:[1280,720],Story:[900,1600]}[optState.Size]}
+async function generatePics(){const prompt=$("pic-prompt").value.trim();if(!prompt){status("Describe your image first.","err");return}
+ const n=parseInt(optState.Images),[w,h]=picSize(),btn=$("pic-btn");btn.disabled=true;btn.textContent="Generating…";
+ picCanvases=[];$("pic-grid").innerHTML="";let aiUsed=false,aiError="";
+ for(let i=0;i<n;i++){let url=null;
+  if(getKey()&&!picPhoto){try{url=await geminiImage(prompt+", "+optState.Style+" style, high quality");aiUsed=true}catch(e){aiError=e.message}}
+  const fig=document.createElement("figure");
+  if(url){fig.innerHTML=`<img src="${url}" alt="Generated image"><figcaption><button class="btn" onclick="downloadDataUrl(this)">Download</button></figcaption>`;
+   fig.querySelector("img").dataset.url=url}
+  else{const c=artCanvas(w,h,prompt,optState.Style,i,picPhoto);picCanvases.push(c);
+   fig.innerHTML=`<img src="${c.toDataURL("image/png")}" alt="Generated image"><figcaption><button class="btn" onclick="downloadDataUrl(this)">Download</button></figcaption>`}
+  $("pic-grid").appendChild(fig)}
+ btn.disabled=false;btn.textContent="Generate Images";
+ status(aiUsed?"AI images ready ✓":(getKey()&&aiError?"Gemini image: "+aiError+" Browser art shown instead.":"Browser art ready ✓ Add Gemini key for AI images."),aiUsed?"ok":"");
+ saveResult("Pic Generator",prompt)}
+function downloadDataUrl(btn){const img=btn.closest("figure").querySelector("img");const a=document.createElement("a");a.href=img.dataset.url||img.src;a.download="viralpost-pic.png";a.click()}
+function downloadAllPics(){document.querySelectorAll("#pic-grid figure .btn").forEach((b,i)=>setTimeout(()=>downloadDataUrl(b),i*450))}
+
+/* ---------- logo / poster / carousel ---------- */
+function buildLogo(t){optState={Style:"Bold"};
+ $("tool-inputs").innerHTML=`<label class="lab">Brand name</label><input type="text" id="logo-name" value="ViralPost">
+ <label class="lab">Tagline</label><input type="text" id="logo-tag" value="Make posts that get clicks">
+ ${optRow("Style",["Bold","Clean","Badge","Mono"])}
+ <div class="btnrow"><button class="btn" onclick="generateLogos()">Generate Logos</button></div>
+ <div class="status" id="tool-status"></div><p class="note">Free browser tool • 1024×1024 PNG</p>`;
+ $("tool-output").innerHTML=`<h3>Logo options</h3><div class="thumb-grid" id="logo-grid"></div>`;generateLogos()}
+function generateLogos(){const name=$("logo-name").value.trim()||"Brand",tag=$("logo-tag").value.trim();
+ const grid=$("logo-grid");grid.innerHTML="";
+ for(let v=0;v<4;v++){const c=document.createElement("canvas");c.width=c.height=1024;const x=c.getContext("2d");
+  const dark=v%2===0;x.fillStyle=dark?"#0a0a0c":"#ffffff";x.fillRect(0,0,1024,1024);
+  const pal=PALETTES[(seedFrom(name)+v)%PALETTES.length];
+  x.fillStyle=pal[2];x.beginPath();x.roundRect(362,190,300,300,64);x.fill();
+  x.fillStyle="#0a0a0c";x.textAlign="center";x.font="900 190px Arial";x.fillText(name[0].toUpperCase(),512,415);
+  x.fillStyle=dark?"#fff":"#0a0a0c";x.font="900 92px Arial";wrap(x,name,512,620,900,100,2);
+  x.globalAlpha=.7;x.font="600 40px Arial";wrap(x,tag,512,760,860,50,2);x.globalAlpha=1;
+  const fig=document.createElement("figure");fig.innerHTML=`<img src="${c.toDataURL()}"><figcaption><button class="btn" onclick="downloadDataUrl(this)">Download</button></figcaption>`;
+  grid.appendChild(fig)}
+ status("4 logo options ready ✓","ok")}
+let posterPhoto=null;
+function buildPoster(t){optState={Size:"Pin 1000×1500",Style:"Bold"};
+ $("tool-inputs").innerHTML=`<label class="lab">Photo (optional)</label><input type="file" accept="image/*" onchange="posterLoad(this)">
+ <label class="lab">Poster title</label><textarea id="poster-title">10 FREE TOOLS EVERY CREATOR NEEDS</textarea>
+ ${optRow("Size",["Pin 1000×1500","Poster 1080×1350","Story 1080×1920"])}${optRow("Style",["Bold","Clean","Dark"])}
+ <div class="btnrow"><button class="btn" onclick="drawPoster()">Generate Poster</button></div>
+ <div class="status" id="tool-status"></div><p class="note">Free browser tool • download, post yourself</p>`;
+ $("tool-output").innerHTML=`<h3>Preview</h3><canvas class="preview" id="poster-canvas"></canvas>
+ <div class="btnrow"><button class="btn" onclick="canvasDownload(document.getElementById('poster-canvas'),'viralpost-poster.png')">Download PNG</button></div>`;
+ drawPoster()}
+async function posterLoad(i){posterPhoto=await loadFileImage(i);drawPoster()}
+function drawPoster(){const sizes={"Pin 1000×1500":[1000,1500],"Poster 1080×1350":[1080,1350],"Story 1080×1920":[1080,1920]};
+ const[w,h]=sizes[optState.Size];const c=artCanvas(w,h,($("poster-title").value||"YOUR TITLE").toUpperCase(),optState.Style,1,posterPhoto);
+ const target=$("poster-canvas");target.width=w;target.height=h;target.getContext("2d").drawImage(c,0,0);status("Poster ready ✓","ok")}
+function buildCarousel(t){optState={Theme:"Dark"};
+ $("tool-inputs").innerHTML=`<label class="lab">Carousel title</label><input type="text" id="car-title" value="5 Creator Mistakes">
+ <label class="lab">One slide per line</label><textarea id="car-lines">Posting without a hook
+No captions on video
+Copying big creators
+Posting once, then stopping
+Not checking what worked</textarea>
+ ${optRow("Theme",["Dark","White"])}
+ <div class="btnrow"><button class="btn" onclick="generateCarousel()">Generate Slides</button></div>
+ <div class="status" id="tool-status"></div><p class="note">1080×1350 slides • download each or all</p>`;
+ $("tool-output").innerHTML=`<h3>Slides</h3><div class="thumb-grid" id="car-grid"></div>
+ <div class="btnrow"><button class="btn btn-ghost" onclick="document.querySelectorAll('#car-grid .btn').forEach((b,i)=>setTimeout(()=>downloadDataUrl(b),i*450))">Download All</button></div>`;
+ generateCarousel()}
+function generateCarousel(){const title=$("car-title").value,lines=$("car-lines").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ const slides=[title,...lines,"Save this • Follow for daily creator tools"];const grid=$("car-grid");grid.innerHTML="";
+ slides.forEach((s,i)=>{const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+  const dark=optState.Theme==="Dark";x.fillStyle=dark?"#0a0a0c":"#ffffff";x.fillRect(0,0,1080,1350);
+  x.fillStyle=dark?"#fff":"#0a0a0c";x.textAlign="left";x.font="800 44px Arial";x.globalAlpha=.6;x.fillText((i+1)+" / "+slides.length,80,120);x.globalAlpha=1;
+  x.font="900 96px Arial";wrap(x,s,80,520,920,112,5);
+  x.font="700 40px Arial";x.globalAlpha=.65;x.fillText(i===slides.length-1?"ViralPost":"Swipe →",80,1240);x.globalAlpha=1;
+  const fig=document.createElement("figure");fig.innerHTML=`<img src="${c.toDataURL()}"><figcaption><button class="btn" onclick="downloadDataUrl(this)">Download</button></figcaption>`;grid.appendChild(fig)});
+ status(slides.length+" slides ready ✓","ok")}
+
+/* ---------- subtitle / voice / transcribe ---------- */
+function srtTime(sec){const h=String(Math.floor(sec/3600)).padStart(2,"0"),m=String(Math.floor(sec%3600/60)).padStart(2,"0"),s=String(Math.floor(sec%60)).padStart(2,"0");return `${h}:${m}:${s},000`}
+function buildSubtitle(t){optState={"Seconds per line":"3"};
+ $("tool-inputs").innerHTML=`<label class="lab">One subtitle line per row</label><textarea id="sub-text">Stop scrolling, this is important.
+Most creators make this mistake.
+Fix it today and watch the result.</textarea>
+ ${optRow("Seconds per line",["2","3","4","5"])}
+ <div class="btnrow"><button class="btn" onclick="generateSrt()">Generate Subtitles</button></div>
+ <div class="status" id="tool-status"></div><p class="note">Free browser tool • .srt works in CapCut, Premiere, YouTube</p>`;
+ $("tool-output").innerHTML=`<h3>SRT file</h3><div class="result-box" id="result-box"></div>
+ <div class="btnrow"><button class="btn" onclick="copyText(lastResult)">Copy</button>
+ <button class="btn btn-ghost" onclick="downloadText('viralpost-subtitles.srt',lastResult)">Download .srt</button></div>`;generateSrt()}
+function generateSrt(){const lines=$("sub-text").value.split("\n").map(s=>s.trim()).filter(Boolean),per=parseInt(optState["Seconds per line"]);
+ lastResult=lines.map((l,i)=>`${i+1}\n${srtTime(i*per)} --> ${srtTime((i+1)*per)}\n${l}`).join("\n\n");
+ $("result-box").textContent=lastResult;status(lines.length+" subtitle lines ready ✓","ok")}
+function buildVoice(t){
+ $("tool-inputs").innerHTML=`<label class="lab">Text to speak</label><textarea id="voice-text">Welcome to ViralPost. Make posts that get clicks.</textarea>
+ <label class="lab">Voice</label><select id="voice-select"></select>
+ <label class="lab">Speed</label><input type="range" id="voice-rate" min="0.6" max="1.6" step="0.1" value="1" style="width:100%">
+ <div class="btnrow"><button class="btn" onclick="speakVoice()">▶ Speak</button>
+ <button class="btn btn-ghost" onclick="speechSynthesis.cancel()">Stop</button></div>
+ <div class="status" id="tool-status"></div><p class="note">Uses your device voices • free • no key</p>`;
+ $("tool-output").innerHTML=`<h3>Script</h3><div class="result-box" id="result-box">Your text will be spoken by your device voice. Download the script for your video editor.</div>
+ <div class="btnrow"><button class="btn btn-ghost" onclick="downloadText('viralpost-voice-script.txt',document.getElementById('voice-text').value)">Download Script</button></div>`;
+ const fill=()=>{const vs=speechSynthesis.getVoices();$("voice-select").innerHTML=vs.map((v,i)=>`<option value="${i}">${esc(v.name)} (${esc(v.lang)})</option>`).join("")||"<option>Default voice</option>"};
+ fill();speechSynthesis.onvoiceschanged=fill}
+function speakVoice(){const text=$("voice-text").value.trim();if(!text)return;speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);const vs=speechSynthesis.getVoices(),sel=$("voice-select");
+ if(vs[sel.value])u.voice=vs[sel.value];u.rate=parseFloat($("voice-rate").value);
+ $("result-box").textContent=text;speechSynthesis.speak(u);status("Speaking…","ok")}
+let recog=null;
+function buildTranscribe(t){
+ $("tool-inputs").innerHTML=`<p>Press Start and speak. Your words become text — copy or download.</p>
+ <div class="btnrow"><button class="btn" id="rec-btn" onclick="toggleRecog()">🎙 Start Speaking</button></div>
+ <div class="status" id="tool-status"></div><p class="note">Best in Chrome • mic permission is yours to allow</p>`;
+ $("tool-output").innerHTML=`<h3>Transcript</h3><textarea id="rec-text" style="min-height:220px" placeholder="Your spoken words appear here…"></textarea>
+ <div class="btnrow"><button class="btn" onclick="copyText(document.getElementById('rec-text').value)">Copy</button>
+ <button class="btn btn-ghost" onclick="downloadText('viralpost-transcript.txt',document.getElementById('rec-text').value)">Download</button></div>`}
+function toggleRecog(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){status("Speech recognition is not available in this browser. Try Chrome.","err");return}
+ if(recog){recog.stop();recog=null;$("rec-btn").textContent="🎙 Start Speaking";status("Stopped.");return}
+ recog=new SR();recog.continuous=true;recog.interimResults=true;recog.lang=settings().lang.startsWith("Urdu")?"ur-PK":"en-US";
+ recog.onresult=e=>{let final="";for(const r of e.results)if(r.isFinal)final+=r[0].transcript+" ";
+  if(final)$("rec-text").value+=final};
+ recog.onerror=e=>status("Mic error: "+e.error,"err");
+ recog.start();$("rec-btn").textContent="■ Stop";status("Listening… speak now.","ok")}
+</script>
+<script>
+/* ---------- song maker ---------- */
+function buildSong(t){optState={Style:"Pop"};
+ $("tool-inputs").innerHTML=`<label class="lab">Song topic</label><textarea id="song-topic" placeholder="A song about never giving up">A song about never giving up</textarea>
+ ${optRow("Style",["Pop","Sad","Motivation","Kids"])}
+ <div class="btnrow"><button class="btn" id="song-btn" onclick="generateSong()">Generate Song</button></div>
+ <div class="btnrow"><button class="btn btn-ghost" onclick="playMelody()">▶ Play Melody</button>
+ <button class="btn btn-ghost" onclick="downloadMelody()">Download WAV</button></div>
+ <div class="status" id="tool-status"></div><p class="note">Lyrics use your Gemini key • melody is made in your browser</p>`;
+ $("tool-output").innerHTML=`<h3>Lyrics</h3><div class="result-box" id="result-box"></div>
+ <div class="btnrow"><button class="btn" onclick="copyText(lastResult)">Copy Lyrics</button>
+ <button class="btn btn-ghost" onclick="downloadText('viralpost-song.txt',lastResult)">Download</button></div>`}
+async function generateSong(){const topic=$("song-topic").value.trim();if(!topic){status("Type a song topic.","err");return}
+ const btn=$("song-btn");btn.disabled=true;btn.textContent="Writing…";
+ const demo=`[Verse]\n${topic},\nwalking through the darkest night,\nholding on to one small light.\n\n[Chorus]\nWe rise, we rise again,\nthrough the fire, through the pain.\nEvery heart that dares to try\nlearns to fly, learns to fly.\n\n(Add your Gemini key for full AI lyrics.)`;
+ if(getKey()){try{lastResult=await geminiText(`Write a ${optState.Style} song in ${settings().lang} about: "${topic}". Verse, chorus, verse, chorus. Singable short lines.`);status("Song ready ✓ Play the melody.","ok")}
+  catch(e){lastResult=demo;status("Gemini: "+e.message+" Demo lyrics shown.","err")}}
+ else{lastResult=demo;status("Demo lyrics — add Gemini key for real AI song.","ok")}
+ $("result-box").textContent=lastResult;saveResult("Song Maker",lastResult);
+ btn.disabled=false;btn.textContent="Generate Song"}
+const NOTES=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+function melodyNotes(){const topic=($("song-topic")?$("song-topic").value:"viralpost");let s=seedFrom(topic);const out=[];
+ for(let i=0;i<32;i++){s=(s*1103515245+12345)%2147483648;out.push(NOTES[s%NOTES.length])}return out}
+function playMelody(){const ctx=new (window.AudioContext||window.webkitAudioContext)();const notes=melodyNotes();
+ notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,ctx.currentTime+i*.32);g.gain.exponentialRampToValueAtTime(.22,ctx.currentTime+i*.32+.03);
+  g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.32+.3);
+  o.connect(g).connect(ctx.destination);o.start(ctx.currentTime+i*.32);o.stop(ctx.currentTime+i*.32+.32)});
+ status("Playing melody…","ok")}
+async function downloadMelody(){const notes=melodyNotes(),dur=notes.length*.32+.5;
+ const ctx=new OfflineAudioContext(1,44100*dur,44100);
+ notes.forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,i*.32);g.gain.exponentialRampToValueAtTime(.25,i*.32+.03);g.gain.exponentialRampToValueAtTime(.0001,i*.32+.3);
+  o.connect(g).connect(ctx.destination);o.start(i*.32);o.stop(i*.32+.32)});
+ const buf=await ctx.startRendering();download("viralpost-melody.wav",wavBlob(buf));status("Melody WAV downloaded ✓","ok")}
+function wavBlob(buf){const ch=buf.getChannelData(0),len=44+ch.length*2,ab=new ArrayBuffer(len),v=new DataView(ab);
+ const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ ws(0,"RIFF");v.setUint32(4,len-8,true);ws(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,44100,true);v.setUint32(28,88200,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,"data");v.setUint32(40,ch.length*2,true);
+ let o=44;for(let i=0;i<ch.length;i++,o+=2)v.setInt16(o,Math.max(-1,Math.min(1,ch[i]))*32767,true);
+ return new Blob([ab],{type:"audio/wav"})}
+
+/* ---------- video generator (up to 1 minute, in browser) ---------- */
+let videoPhoto=null,videoCancel=false,videoBlobUrl=null;
+function buildVideo(t){optState={Format:"9:16",Length:"60 sec",Motion:"Cinematic"};
+ $("tool-inputs").innerHTML=`<label class="lab">Describe your video</label>
+ <textarea id="vid-prompt" placeholder="Creator shows a phone, camera zooms in, confetti falls, happy ending">A creator who never gave up, morning light, city wakes up, happy ending</textarea>
+ <label class="lab">Your photo (optional background)</label><input type="file" accept="image/*" onchange="videoPhotoLoad(this)">
+ ${optRow("Format",["9:16","16:9","1:1"])}${optRow("Length",["10 sec","30 sec","60 sec"])}${optRow("Motion",["Cinematic","Fast","Slow"])}
+ <label class="lab"><input type="checkbox" id="vid-speak" style="width:auto"> Speak scenes aloud while making (not recorded in file)</label>
+ <div class="btnrow"><button class="btn" id="vid-btn" onclick="generateVideo()">Generate Video</button>
+ <button class="btn btn-ghost hidden" id="vid-cancel" onclick="videoCancel=true">Cancel</button></div>
+ <div class="status" id="tool-status"></div>
+ <p class="note">Uses your Gemini key for the story • video is made in your browser, like AlphaPost • 60 sec video takes 60 sec to make • no YouTube connect</p>`;
+ $("tool-output").innerHTML=`<h3>Preview</h3><canvas class="preview" id="vid-canvas" width="720" height="1280" style="max-height:560px;object-fit:contain"></canvas>
+ <video class="preview hidden" id="vid-player" controls playsinline style="max-height:560px"></video>
+ <progress id="vid-progress" value="0" max="100" class="hidden"></progress>
+ <div class="btnrow"><button class="btn" id="vid-download" disabled onclick="downloadVideo()">Download Video</button>
+ <button class="btn btn-ghost" onclick="copyText(document.getElementById('vid-prompt').value)">Copy Prompt</button></div>
+ <div class="result-box" id="vid-scenes" style="min-height:80px;margin-top:14px"></div>`;
+ drawVideoFrame($("vid-canvas").getContext("2d"),720,1280,$("vid-prompt").value,"Your 1-minute video preview",0,1)}
+async function videoPhotoLoad(i){videoPhoto=await loadFileImage(i);toast("Photo added")}
+function demoScenes(prompt,n){const base=[prompt,"It started with one small decision.","Nobody believed it would work.","Day after day, the work continued.","Then the first result appeared.","People started to notice.","The hard days made the story real.","One more push. One more morning.","And finally — it worked.","This is only the beginning.","Your turn starts today.","Make your post. Get your click."];
+ return Array.from({length:n},(_,i)=>base[i%base.length])}
+function drawVideoFrame(x,w,h,title,caption,prog,sceneProg){
+ const pal=PALETTES[seedFrom(title)%(PALETTES.length-1)];
+ const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fillRect(0,0,w,h);
+ if(videoPhoto){drawCover(x,videoPhoto,w,h,1+sceneProg*.14);x.fillStyle="rgba(0,0,0,.42)";x.fillRect(0,0,w,h)}
+ else{const cx=w*(.68-.12*sceneProg),cy=h*.3;x.fillStyle=pal[2];x.beginPath();x.arc(cx,cy,Math.min(w,h)*.15,0,7);x.fill();
+  x.fillStyle="rgba(0,0,0,.5)";x.beginPath();x.moveTo(0,h);x.lineTo(w*.4,h*.45);x.lineTo(w*.7,h);x.closePath();x.fill();
+  x.beginPath();x.moveTo(w*.42,h);x.lineTo(w*.8,h*.52);x.lineTo(w,h);x.closePath();x.fill();
+  for(let i=0;i<50;i++){x.fillStyle="rgba(255,255,255,.75)";x.fillRect((i*137)%w,((i*89)+prog*h*.25)%(h*.6),3,3)}}
+ x.textAlign="center";x.fillStyle="#fff";x.shadowColor="rgba(0,0,0,.8)";x.shadowBlur=16;
+ x.font="900 "+Math.round(Math.min(w,h)*.062)+"px Arial";
+ const scale=1+Math.sin(sceneProg*Math.PI)*.04;x.save();x.translate(w/2,h*.42);x.scale(scale,scale);
+ wrap(x,title,0,0,w*.84,Math.min(w,h)*.075,3);x.restore();
+ x.shadowBlur=0;x.fillStyle="rgba(0,0,0,.72)";const capH=Math.min(w,h)*.2;
+ x.beginPath();x.roundRect(w*.06,h-capH-h*.07,w*.88,capH,22);x.fill();
+ x.fillStyle="#fff";x.font="800 "+Math.round(Math.min(w,h)*.045)+"px Arial";
+ wrap(x,caption,w/2,h-capH-h*.07+Math.min(w,h)*.075,w*.8,Math.min(w,h)*.058,3);
+ x.fillStyle="rgba(255,255,255,.35)";x.fillRect(0,h-8,w,8);x.fillStyle="#fff";x.fillRect(0,h-8,w*prog,8);
+ x.font="700 "+Math.round(Math.min(w,h)*.028)+"px Arial";x.globalAlpha=.8;x.textAlign="right";x.fillText("ViralPost",w-24,44);x.globalAlpha=1}
+async function generateVideo(){const prompt=$("vid-prompt").value.trim();if(!prompt){status("Describe your video first.","err");return}
+ const secs=parseInt(optState.Length),sceneCount=secs===10?4:secs===30?7:12;
+ const btn=$("vid-btn");btn.disabled=true;btn.textContent="Writing story…";videoCancel=false;
+ let scenes=null;
+ if(getKey()){try{const txt=await geminiText(`Write a ${secs}-second vertical video story in ${settings().lang} about: "${prompt}". Exactly ${sceneCount} short spoken lines, one per line, no numbering. First line is a 2-second hook, last line is a comment question.`);
+   scenes=txt.split("\n").map(s=>s.replace(/^\d+[.)]\s*/,"").trim()).filter(Boolean).slice(0,sceneCount)}catch(e){status("Gemini: "+e.message+" Demo story used.","err")}}
+ if(!scenes||scenes.length<2)scenes=demoScenes(prompt,sceneCount);
+ $("vid-scenes").textContent=scenes.map((s,i)=>(i+1)+". "+s).join("\n");saveResult("Video Generator",prompt+"\n"+scenes.join("\n"));
+ const sizes={"9:16":[720,1280],"16:9":[1280,720],"1:1":[960,960]},[w,h]=sizes[optState.Format];
+ const canvas=$("vid-canvas");canvas.width=w;canvas.height=h;canvas.classList.remove("hidden");$("vid-player").classList.add("hidden");
+ const x=canvas.getContext("2d");
+ if(!window.MediaRecorder||!canvas.captureStream){status("Video recording is not supported in this browser. Try Chrome.","err");btn.disabled=false;btn.textContent="Generate Video";return}
+ const stream=canvas.captureStream(30);
+ let audioCtx=null;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const dest=audioCtx.createMediaStreamDestination();
+  const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+  for(let s=0;s<secs;s+=2){chords[(s/2)%4].forEach(f=>{const o=audioCtx.createOscillator(),gn=audioCtx.createGain();
+   o.type="sine";o.frequency.value=f;gn.gain.setValueAtTime(.0001,audioCtx.currentTime+s);
+   gn.gain.exponentialRampToValueAtTime(.06,audioCtx.currentTime+s+.3);
+   gn.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+s+2);
+   o.connect(gn).connect(dest);o.start(audioCtx.currentTime+s);o.stop(audioCtx.currentTime+s+2.05)})}
+  dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr))}catch(e){}
+ const mime=["video/mp4","video/webm;codecs=vp9,opus","video/webm"].find(m=>MediaRecorder.isTypeSupported(m))||"";
+ const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);
+ const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ const done=new Promise(r=>rec.onstop=r);
+ $("vid-cancel").classList.remove("hidden");$("vid-progress").classList.remove("hidden");
+ btn.textContent="Making video… "+secs+" sec";status("Making your "+secs+"-second video in this browser. Keep this tab open.","ok");
+ rec.start(500);
+ const speak=$("vid-speak").checked;let spoken=-1;
+ const speed=optState.Motion==="Fast"?1.6:optState.Motion==="Slow"?.6:1;
+ const start=performance.now();
+ await new Promise(resolve=>{function frame(now){const el=(now-start)/1000,prog=Math.min(1,el/secs);
+   const idx=Math.min(scenes.length-1,Math.floor(prog*scenes.length));
+   const sceneProg=(prog*scenes.length)-idx;
+   drawVideoFrame(x,w,h,idx===0?prompt:scenes[idx],scenes[idx],prog,Math.min(1,sceneProg*speed));
+   $("vid-progress").value=prog*100;
+   if(speak&&idx!==spoken){spoken=idx;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(scenes[idx]);u.rate=1.05;speechSynthesis.speak(u)}
+   if(prog<1&&!videoCancel)requestAnimationFrame(frame);else resolve()}
+  requestAnimationFrame(frame)});
+ rec.stop();await done;if(audioCtx)audioCtx.close();speechSynthesis.cancel();
+ $("vid-cancel").classList.add("hidden");$("vid-progress").classList.add("hidden");
+ btn.disabled=false;btn.textContent="Generate Video";
+ if(videoCancel){status("Video cancelled.","err");return}
+ const blob=new Blob(chunks,{type:mime||"video/webm"});
+ if(videoBlobUrl)URL.revokeObjectURL(videoBlobUrl);videoBlobUrl=URL.createObjectURL(blob);
+ const player=$("vid-player");player.src=videoBlobUrl;player.classList.remove("hidden");canvas.classList.add("hidden");
+ $("vid-download").disabled=false;$("vid-download").dataset.ext=(mime.includes("mp4")?"mp4":"webm");
+ status("Video ready ✓ "+secs+" seconds. Download and post yourself.","ok")}
+function downloadVideo(){if(!videoBlobUrl)return;const a=document.createElement("a");a.href=videoBlobUrl;
+ a.download="viralpost-video."+($("vid-download").dataset.ext||"webm");a.click()}
+
+/* ---------- init ---------- */
+(function init(){setTheme(store.get("theme","dark"));
+ const s=settings();$("set-lang").value=s.lang;$("set-model").value=s.model;$("set-imgmodel").value=s.imgmodel;
+ renderCats();renderTools();
+ const m=location.hash.match(/^#tool\/(\w+)$/);if(m&&TOOLS.some(t=>t.id===m[1]))openTool(m[1])})();
+</script>
+</body>
+</html>
