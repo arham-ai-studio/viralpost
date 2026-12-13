@@ -158,15 +158,17 @@ iframe.code-preview{width:100%;height:460px;border:1px solid var(--line);border-
 <div class="step"><b class="num">3</b><h3>Test &amp; generate</h3><p>Every AI tool now runs on your free quota. No key? Browser tools and demo results still work.</p></div>
 </div>
 <div class="panel" style="max-width:720px;margin-bottom:70px">
-<label class="lab" for="key-input">Your Gemini API key</label>
-<input type="password" id="key-input" placeholder="Paste key here" autocomplete="off">
+<label class="lab" for="key-input">Add Gemini API key — add as many as you want</label>
+<input type="password" id="key-input" placeholder="Paste key here, then Add key" autocomplete="off">
 <div class="btnrow">
-<button class="btn" onclick="saveKey()">Save key</button>
-<button class="btn btn-ghost" onclick="testKey()">Test key</button>
-<button class="btn btn-ghost" onclick="removeKey()">Remove key</button>
+<button class="btn" onclick="saveKey()">Add key</button>
+<button class="btn btn-ghost" onclick="testKey()">Test all keys</button>
+<button class="btn btn-ghost" onclick="removeKey()">Remove all</button>
 </div>
+<div id="key-list" style="margin-top:16px"></div>
 <div class="status" id="key-status"></div>
-<p class="note">Free-tier limits are set by Google and can change. If a tool says limit finished, wait for reset or check your key. Do not paste private or sensitive text into AI tools.</p>
+<p class="note">Model is <b>Auto</b> — ViralPost finds a working model itself. If one key fails or its free limit ends, the next key is tried automatically. Keys stay in this browser only. Do not paste private or sensitive text into AI tools.</p>
+<p class="note"><b>“Free tier is not available for this project”?</b> Your key is not wrong — Google has not made that account/project eligible for the free tier. A new key in the same project will not fix it. Check your Google account age verification, or add a key from a different Google account. Do not set up billing unless you want paid usage.</p>
 </div>
 </section>
 
@@ -178,12 +180,10 @@ iframe.code-preview{width:100%;height:460px;border:1px solid var(--line);border-
 <div class="optrow"><button class="opt" id="set-dark" onclick="setTheme('dark')">Dark</button><button class="opt" id="set-white" onclick="setTheme('light')">White</button></div>
 <label class="lab" for="set-lang">AI output language</label>
 <select id="set-lang" onchange="saveSettings()"><option>English</option><option>Urdu (Roman)</option><option>Urdu</option><option>Hindi (Roman)</option><option>Arabic</option><option>Spanish</option></select>
-<label class="lab" for="set-model">Text model</label>
-<input type="text" id="set-model" onchange="saveSettings()">
-<label class="lab" for="set-imgmodel">Image model</label>
-<input type="text" id="set-imgmodel" onchange="saveSettings()">
+<label class="lab">AI model</label>
+<div class="optrow"><button class="opt on" type="button">Auto</button></div>
 <div class="status ok" id="set-status"></div>
-<p class="note">If Google retires a model, type the new model name here — no site update needed.</p>
+<p class="note">No model name to type. ViralPost automatically tries working Gemini models and your saved keys, one by one, until one works.</p>
 </div>
 </section>
 
@@ -230,42 +230,78 @@ const store={get(k,d){try{const v=localStorage.getItem("vp_"+k);return v===null?
 function setTheme(t){document.documentElement.dataset.theme=t;store.set("theme",t);
  $("theme-dark").classList.toggle("on",t==="dark");$("theme-white").classList.toggle("on",t!=="dark");
  $("set-dark").classList.toggle("on",t==="dark");$("set-white").classList.toggle("on",t!=="dark")}
-function getKey(){return store.get("gemini_key","")}
-function saveKey(){const k=$("key-input").value.trim();if(!k){keyStatus("Paste your key first.","err");return}store.set("gemini_key",k);$("key-input").value="";keyStatus("Key saved in this browser. Press Test key.","ok")}
-function removeKey(){localStorage.removeItem("vp_gemini_key");keyStatus("Key removed from this browser.","ok")}
+function getKeys(){let ks=store.get("gemini_keys",null);
+ if(!Array.isArray(ks)){const old=store.get("gemini_key","");ks=old?[old]:[];store.set("gemini_keys",ks)}
+ return ks.filter(Boolean)}
+function getKey(){return getKeys()[0]||""}
+function renderKeys(){const ks=getKeys(),el=$("key-list");if(!el)return;
+ el.innerHTML=ks.length?ks.map((k,i)=>`<div class="result-item" style="display:flex;align-items:center;gap:12px">
+  <b style="flex:1">Key ${i+1} <span style="color:var(--muted)">••••${esc(k.slice(-4))}</span></b>
+  <span class="status" id="key-state-${i}" style="margin:0"></span>
+  <button class="btn btn-ghost btn-sm" onclick="removeOneKey(${i})">Remove</button></div>`).join("")
+ :'<p class="note">No keys saved yet. Add one above — you can add as many as you want.</p>'}
+function saveKey(){const k=$("key-input").value.trim();if(!k){keyStatus("Paste your key first.","err");return}
+ const ks=getKeys();if(ks.includes(k)){keyStatus("This key is already saved.","err");return}
+ ks.push(k);store.set("gemini_keys",ks);localStorage.removeItem("vp_gemini_key");$("key-input").value="";renderKeys();
+ keyStatus("Key "+ks.length+" saved in this browser. Add more, or press Test all keys.","ok")}
+function removeOneKey(i){const ks=getKeys();ks.splice(i,1);store.set("gemini_keys",ks);renderKeys();keyStatus("Key removed. "+ks.length+" left.","ok")}
+function removeKey(){store.set("gemini_keys",[]);localStorage.removeItem("vp_gemini_key");renderKeys();keyStatus("All keys removed from this browser.","ok")}
 function keyStatus(m,c){const s=$("key-status");s.textContent=m;s.className="status "+(c||"")}
-async function testKey(){const k=getKey()||$("key-input").value.trim();if(!k){keyStatus("No key saved yet.","err");return}
- keyStatus("Testing…");try{const r=await geminiText("Reply with exactly: OK",k);keyStatus("Key works ✓ Gemini replied: "+r.slice(0,40),"ok")}catch(e){keyStatus("Key test failed: "+e.message,"err")}}
-function saveSettings(){store.set("lang",$("set-lang").value);store.set("model",$("set-model").value.trim()||"gemini-3.5-flash-lite");store.set("imgmodel",$("set-imgmodel").value.trim()||"gemini-2.5-flash-image");$("set-status").textContent="Saved ✓"}
-function settings(){return{lang:store.get("lang","English"),model:store.get("model","gemini-3.5-flash-lite"),imgmodel:store.get("imgmodel","gemini-2.5-flash-image")}}
+function friendlyGeminiError(m){if(/free tier is not available/i.test(m))
+  return "Google free tier is not available for this key's account/project. The key is not wrong, and a new key in the same project will not fix it. Check Google account age verification, or add a key from a different Google account. Billing is paid — skip it if you want $0.";
+ if(/api key not valid|api_key_invalid/i.test(m))return "This key is not valid. Copy the full key again from AI Studio.";
+ if(/quota|rate limit|resource_exhausted/i.test(m))return "Free limit finished on this key for now.";
+ return m}
+async function testKey(){let ks=getKeys();const typed=$("key-input").value.trim();
+ if(typed&&!ks.includes(typed)){ks=[...ks,typed]}
+ if(!ks.length){keyStatus("No key saved yet.","err");return}
+ keyStatus("Testing "+ks.length+" key(s), model Auto…");let ok=0;
+ for(let i=0;i<ks.length;i++){const st=$("key-state-"+i);
+  try{await geminiTextWithKey("Reply with exactly: OK",ks[i]);ok++;if(st){st.textContent="Works ✓";st.className="status ok"}}
+  catch(e){if(st){st.textContent="Failed";st.className="status err"}
+   keyStatus("Key "+(i+1)+": "+friendlyGeminiError(e.message),"err")}}
+ if(ok)keyStatus(ok+" of "+ks.length+" key(s) work ✓ Model Auto is ready.","ok")}
+function saveSettings(){store.set("lang",$("set-lang").value);$("set-status").textContent="Saved ✓"}
+function settings(){return{lang:store.get("lang","English")}}
 
-/* ---------- Gemini ---------- */
-async function geminiText(prompt,keyOverride){
- const key=keyOverride||getKey();if(!key)throw new Error("NO_KEY");
- const model=settings().model;
+/* ---------- Gemini: Auto model + unlimited keys, auto-rotate ---------- */
+const TEXT_MODELS=["gemini-3.5-flash-lite","gemini-2.5-flash","gemini-2.5-flash-lite","gemini-3.5-flash"];
+const IMAGE_MODELS=["gemini-2.5-flash-image","gemini-3.5-flash-image"];
+async function geminiCall(model,key,body){
  const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
-  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
-  body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.9,maxOutputTokens:4096}})});
- const data=await res.json().catch(()=>({}));
- if(!res.ok){const m=(data.error&&data.error.message)||("HTTP "+res.status);
-  if(res.status===429)throw new Error("Free limit finished for now. Wait for reset or check your key. ("+m+")");
-  throw new Error(m)}
- const parts=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts||[];
- const text=parts.map(p=>p.text||"").join("").trim();
- if(!text)throw new Error("Gemini returned an empty result. Try again.");
- return text}
-async function geminiImage(prompt){
- const key=getKey();if(!key)throw new Error("NO_KEY");
- const model=settings().imgmodel;
- const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{
-  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
-  body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:["IMAGE"]}})});
+  method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
  const data=await res.json().catch(()=>({}));
  if(!res.ok)throw new Error((data.error&&data.error.message)||("HTTP "+res.status));
- const parts=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts||[];
- const img=parts.find(p=>p.inlineData&&p.inlineData.data);
- if(!img)throw new Error("No image returned by this model.");
- return "data:"+(img.inlineData.mimeType||"image/png")+";base64,"+img.inlineData.data}
+ return data}
+function modelMissing(m){return /not found|not supported|unknown model|invalid model/i.test(m)}
+async function geminiTextWithKey(prompt,key){
+ let lastErr=null;
+ const models=[store.get("auto_model",""),...TEXT_MODELS].filter((v,i,a)=>v&&a.indexOf(v)===i);
+ for(const model of models){
+  try{const data=await geminiCall(model,key,{contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.9,maxOutputTokens:4096}});
+   const parts=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts||[];
+   const text=parts.map(p=>p.text||"").join("").trim();
+   if(!text)throw new Error("Gemini returned an empty result. Try again.");
+   store.set("auto_model",model);return text}
+  catch(e){lastErr=e;if(!modelMissing(e.message))throw e}}
+ throw lastErr||new Error("No working model found.")}
+async function geminiText(prompt,keyOverride){
+ const keys=keyOverride?[keyOverride]:getKeys();
+ if(!keys.length)throw new Error("NO_KEY");
+ let lastErr=null;
+ for(const key of keys){try{return await geminiTextWithKey(prompt,key)}catch(e){lastErr=e}}
+ throw new Error(friendlyGeminiError(lastErr?lastErr.message:"Gemini failed."))}
+async function geminiImage(prompt){
+ const keys=getKeys();if(!keys.length)throw new Error("NO_KEY");
+ let lastErr=null;
+ for(const key of keys){for(const model of IMAGE_MODELS){
+  try{const data=await geminiCall(model,key,{contents:[{parts:[{text:prompt}]}],generationConfig:{responseModalities:["IMAGE"]}});
+   const parts=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts||[];
+   const img=parts.find(p=>p.inlineData&&p.inlineData.data);
+   if(!img)throw new Error("No image returned by this model.");
+   return "data:"+(img.inlineData.mimeType||"image/png")+";base64,"+img.inlineData.data}
+  catch(e){lastErr=e;if(!modelMissing(e.message))break}}}
+ throw new Error(friendlyGeminiError(lastErr?lastErr.message:"Image generation failed."))}
 
 /* ---------- results ---------- */
 function saveResult(tool,text){const r=store.get("results",[]);r.unshift({tool,text:String(text).slice(0,8000),at:new Date().toLocaleString()});store.set("results",r.slice(0,50))}
@@ -370,7 +406,7 @@ function showView(v){document.querySelectorAll(".view").forEach(s=>s.classList.r
  $("view-"+v).classList.add("active");
  document.querySelectorAll("#navlinks button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));
  if(v==="results")renderResults();
- if(v==="key")keyStatus(getKey()?"Key saved in this browser ✓":"No key saved yet. Browser tools + demo results still work.",getKey()?"ok":"");
+ if(v==="key"){renderKeys();keyStatus(getKeys().length?getKeys().length+" key(s) saved in this browser ✓ Model: Auto":"No key saved yet. Browser tools + demo results still work.",getKeys().length?"ok":"")}
  window.scrollTo({top:0,behavior:"smooth"})}
 function renderCats(){$("cat-chips").innerHTML=CATS.map(c=>`<button class="chip ${c===activeCat?"on":""}" onclick="activeCat='${c}';renderCats();renderTools()">${c}</button>`).join("")}
 function renderTools(){const q=($("search").value||"").toLowerCase();
@@ -748,7 +784,7 @@ function downloadVideo(){if(!videoBlobUrl)return;const a=document.createElement(
 
 /* ---------- init ---------- */
 (function init(){setTheme(store.get("theme","dark"));
- const s=settings();$("set-lang").value=s.lang;$("set-model").value=s.model;$("set-imgmodel").value=s.imgmodel;
+ const s=settings();$("set-lang").value=s.lang;renderKeys();
  renderCats();renderTools();
  const m=location.hash.match(/^#tool\/(\w+)$/);if(m&&TOOLS.some(t=>t.id===m[1]))openTool(m[1])})();
 </script>
